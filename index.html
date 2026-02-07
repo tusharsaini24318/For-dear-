@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dear Anvi 💖</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body{
+  height:100vh;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  overflow:hidden;
+}
+
+.page{
+  display:none;
+  padding:20px;
+  max-width:750px;
+}
+
+.page.active{
+  display:block;
+}
+
+button{
+  padding:14px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.next-btn{
+  background:#ff4d6d;
+  color:white;
+  margin-top:30px;
+  box-shadow:0 10px 20px rgba(0,0,0,0.25);
+}
+
+.next-btn:hover{
+  transform:scale(1.08);
+}
+
+.yes{
+  background:#4CAF50;
+  color:white;
+  margin:15px;
+}
+
+.no{
+  background:#ff6b6b;
+  color:white;
+  margin:15px;
+}
+
+/* Floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0); opacity:1;}
+  100%{transform:translateY(-100vh); opacity:0;}
+}
+
+/* Kiss animation */
+.kiss-box{
+  margin:25px auto;
+  font-size:50px;
+  animation: kiss 2s infinite alternate;
+}
+
+@keyframes kiss{
+  0%{transform:scale(1);}
+  100%{transform:scale(1.15);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🌹 PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>💖 Dear Anvi 💖</h1><br>
+
+  <p>
+    Happy Rose Day 🌹  
+
+    Shayad tumhe idea bhi nahi hoga  
+    ki tumhari ek choti si smile  
+    kisi ka poora din bana sakti hai.  
+
+    Ye rose sirf ek flower nahi,  
+    ek feeling hai jo main har roz  
+    tumhare liye feel karta hoon.  
+
+    Tumhari baatein, tumhara attitude,  
+    aur tumhara thoda sa pagalpan  
+    sab kuch perfect lagta hai.  
+
+    Ye page sirf ek wish nahi,  
+    balki ek soft sa reminder hai  
+    ki kahin koi hai  
+    jo tumhe dil se value karta hai 💗
+  </p>
+
+  <button class="next-btn" onclick="goToGame()">Next 👉</button>
+</div>
+
+<!-- 💖 PAGE 2 GAME -->
+<div class="page" id="page2">
+  <h2>Ek honest sawaal hai 👉👈</h2><br>
+  <h1>Do you like me? 💖</h1><br>
+
+  <button class="yes" id="yesBtn" onclick="yesClicked()">YES</button>
+  <button class="no" id="noBtn" onclick="noClicked()">NO</button>
+
+  <p id="warning" style="margin-top:20px;"></p>
+</div>
+
+<!-- 🎉 FINAL PAGE -->
+<div class="page" id="page3">
+  <h1>YAYYYYY 😭💖</h1>
+
+  <div class="kiss-box">
+    👦🏻💋👧🏻
+  </div>
+
+  <p style="font-size:16px;line-height:1.7;">
+    Sach bolu toh ye moment mere liye  
+    thoda emotional bhi hai aur special bhi.  
+
+    Tumhara YES sirf ek answer nahi,  
+    balki ek feeling hai  
+    jo direct dil me jaake lagti hai.  
+
+    Main perfect nahi hoon,  
+    par jo bhi hoon,  
+    real hoon — especially tumhare liye.  
+
+    Tumhari presence meri life me  
+    bina noise ke bhi kaafi loud hai,  
+    achhe way me.  
+
+    Agar kabhi tum thak jao,  
+    ya bas chup rehna ho,  
+    toh yaad rakhna  
+    koi hai jo tumhare saath  
+    bina sawal ke khada rahega.  
+
+    Thank you is moment ke liye,  
+    aur is smile ke liye 💖
+  </p>
+
+  <h2 style="margin-top:20px;">🤟🏻 umahhhhh pgluuuu</h2>
+</div>
+
+<script>
+let noCount = 0;
+
+function goToGame(){
+  document.getElementById("page1").classList.remove("active");
+  document.getElementById("page2").classList.add("active");
+  document.getElementById("bgMusic").play();
+}
+
+function noClicked(){
+  noCount++;
+  let yesBtn = document.getElementById("yesBtn");
+  let noBtn = document.getElementById("noBtn");
+
+  yesBtn.style.transform = `scale(${1 + noCount*0.15})`;
+  noBtn.style.transform = `scale(${1 - noCount*0.05})`;
+
+  if(noCount >= 10){
+    document.getElementById("warning").innerText =
+    "Please say YES naaa 🥺💗";
+  }
+}
+
+function yesClicked(){
+  document.getElementById("page2").classList.remove("active");
+  document.getElementById("page3").classList.add("active");
+  hearts();
+}
+
+function hearts(){
+  setInterval(()=>{
+    let h = document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=Math.random()*22+16+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },250);
+}
+</script>
+
+</body>
+</html>
